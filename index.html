@@ -432,7 +432,7 @@ canvas#confetti{position:fixed;inset:0;z-index:5;pointer-events:none}
     var chosen=pos<0?null:item.order[pos];
     var ok=chosen!==null && chosen===q.answer;
     if(ok) st.correct++;
-    st.answers.push({q:q,chosen:chosen,ok:ok});
+    st.answers.push({q:q,chosen:chosen,ok:ok,order:item.order});
     seen[q.id]=1; saveSeen();
 
     $$('#opts .opt').forEach(function(b,i){
@@ -492,8 +492,8 @@ canvas#confetti{position:fixed;inset:0;z-index:5;pointer-events:none}
         var letters=['A','B','C','D','E','F'];
         var ci=a.q.options.indexOf(a.q.options[a.q.answer]);
         return '<div class="ritem"><div class="rq">'+fmt(a.q.q)+'</div>'+
-          '<div class="ra ok"><span class="lbl">الصح:</span><span class="val">'+fmt(a.q.options[a.q.answer])+'</span></div>'+
-          (a.chosen!==null?'<div class="ra bad"><span class="lbl">انت اخترت:</span><span class="val">'+fmt(a.q.options[a.chosen])+'</span></div>':'<div class="ra bad"><span class="lbl">انت اخترت:</span><span class="val">مفيش (خلص الوقت)</span></div>')+
+          '<div class="ra ok"><span class="lbl">الصح:</span><span class="val">'+letters[a.order.indexOf(a.q.answer)]+' — '+fmt(a.q.options[a.q.answer])+'</span></div>'+
+          (a.chosen!==null?'<div class="ra bad"><span class="lbl">انت اخترت:</span><span class="val">'+letters[a.order.indexOf(a.chosen)]+' — '+fmt(a.q.options[a.chosen])+'</span></div>':'<div class="ra bad"><span class="lbl">انت اخترت:</span><span class="val">مفيش (خلص الوقت)</span></div>')+
           (a.q.explain?'<div class="ra"><span class="lbl">ليه:</span><span class="val">'+fmt(a.q.explain)+'</span></div>':'')+
         '</div>';
       }).join('');
