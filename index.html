@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070b14">
+<title>TM112 — امتحان تدريبي تفاعلي</title>
+<meta name="description" content="امتحان تدريبي تفاعلي على مقرر TM112 — أسئلة اختيارات بمؤقت 30 ثانية.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070b14;
+  --panel:rgba(255,255,255,.045);
+  --panel2:rgba(255,255,255,.07);
+  --stroke:rgba(255,255,255,.10);
+  --txt:#eef2ff;
+  --muted:#8d9cc4;
+  --accent:#6d8cff;
+  --accent2:#a78bfa;
+  --ok:#2fd18b;
+  --bad:#ff5d73;
+  --warn:#ffb020;
+  --radius:20px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  min-height:100dvh;
+  background:var(--bg);
+  color:var(--txt);
+  font-family:'Tajawal',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+/* background */
+.bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.bg::before,.bg::after{content:"";position:absolute;border-radius:50%;filter:blur(80px);opacity:.5}
+.bg::before{width:60vw;height:60vw;max-width:620px;max-height:620px;top:-18vw;right:-14vw;background:radial-gradient(circle,#3b4bd6,transparent 65%)}
+.bg::after{width:70vw;height:70vw;max-width:720px;max-height:720px;bottom:-24vw;left:-18vw;background:radial-gradient(circle,#7c3aed,transparent 65%)}
+.grid{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.28;
+  background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
+  background-size:44px 44px;
+  mask-image:radial-gradient(ellipse at 50% 0%,#000 20%,transparent 75%);
+  -webkit-mask-image:radial-gradient(ellipse at 50% 0%,#000 20%,transparent 75%);
+}
+#app{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) 18px calc(28px + env(safe-area-inset-bottom))}
+.screen{display:none;animation:screenIn .38s cubic-bezier(.2,.8,.2,1)}
+.screen.on{display:block}
+@keyframes screenIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* generic */
+.card{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.028));border:1px solid var(--stroke);border-radius:var(--radius);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.btn{appearance:none;border:0;font-family:inherit;font-size:17px;font-weight:700;color:#fff;cursor:pointer;border-radius:16px;padding:16px 22px;width:100%;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  box-shadow:0 10px 30px -10px rgba(109,140,255,.75),inset 0 1px 0 rgba(255,255,255,.25);
+  transition:transform .14s ease,filter .2s ease,box-shadow .2s ease}
+.btn:active{transform:scale(.975)}
+.btn:hover{filter:brightness(1.06)}
+.btn.ghost{background:rgba(255,255,255,.06);border:1px solid var(--stroke);box-shadow:none;color:var(--txt);font-weight:600}
+.btn.ghost:hover{background:rgba(255,255,255,.1)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:10px}
+.row>*{flex:1}
+
+/* ============ START ============ */
+.hero{padding:26px 22px 22px;text-align:center;margin-top:6px}
+.badge{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;letter-spacing:.2px;color:#cfd8ff;
+  background:rgba(109,140,255,.14);border:1px solid rgba(109,140,255,.35);padding:7px 14px;border-radius:999px}
+.badge .dot{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px rgba(47,209,139,.18)}
+h1{font-size:clamp(27px,7.4vw,38px);line-height:1.18;margin:16px 0 8px;font-weight:800;letter-spacing:-.4px}
+h1 .grad{background:linear-gradient(120deg,#8fa6ff,#c4b5fd 55%,#7ee7c7);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);font-size:15.5px;line-height:1.7;margin:0 auto;max-width:44ch}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0 4px}
+.stat{background:rgba(255,255,255,.04);border:1px solid var(--stroke);border-radius:16px;padding:13px 8px}
+.stat b{display:block;font-size:21px;font-weight:800;letter-spacing:-.3px}
+.stat span{font-size:11.5px;color:var(--muted);font-weight:500}
+.sect{margin-top:22px}
+.sect>h3{font-size:13px;font-weight:700;color:var(--muted);margin:0 0 10px;letter-spacing:.3px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{appearance:none;font-family:inherit;font-size:13.5px;font-weight:600;color:#c8d2f2;background:rgba(255,255,255,.05);border:1px solid var(--stroke);
+  border-radius:12px;padding:9px 13px;cursor:pointer;transition:.18s}
+.chip:hover{background:rgba(255,255,255,.09)}
+.chip[aria-pressed="true"]{color:#fff;background:linear-gradient(135deg,rgba(109,140,255,.9),rgba(167,139,250,.9));border-color:transparent;box-shadow:0 6px 18px -8px rgba(109,140,255,.9)}
+.chip small{opacity:.7;font-size:11.5px;margin-inline-start:4px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.seg .chip{text-align:center;padding:12px 6px;font-size:14px}
+.startfoot{margin-top:22px}
+.hint{text-align:center;color:#71809f;font-size:12.5px;margin-top:14px;line-height:1.7}
+
+/* ============ QUIZ ============ */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.pill{font-size:13px;font-weight:700;color:#c9d3f5;background:rgba(255,255,255,.06);border:1px solid var(--stroke);padding:8px 13px;border-radius:999px;white-space:nowrap}
+.pill b{color:#fff}
+.timerwrap{position:relative;width:56px;height:56px;flex:0 0 auto}
+.timerwrap svg{transform:rotate(-90deg);display:block}
+.timerwrap .track{stroke:rgba(255,255,255,.10)}
+.timerwrap .bar{stroke:var(--ok);stroke-linecap:round;transition:stroke-dashoffset .1s linear,stroke .3s}
+.timerwrap.mid .bar{stroke:var(--warn)}
+.timerwrap.low .bar{stroke:var(--bad)}
+.timerwrap .num{position:absolute;inset:0;display:grid;place-items:center;font-size:15px;font-weight:800;font-variant-numeric:tabular-nums}
+.timerwrap.low .num{color:var(--bad);animation:pulse .9s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.12)}}
+.pbar{height:6px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin-bottom:18px}
+.pbar>i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .35s cubic-bezier(.2,.8,.2,1)}
+.qcard{padding:24px 20px;margin-bottom:16px}
+.qtag{display:inline-block;font-size:11.5px;font-weight:700;color:#a9b8ff;background:rgba(109,140,255,.12);border:1px solid rgba(109,140,255,.25);padding:5px 11px;border-radius:8px;margin-bottom:14px}
+.qtext{font-size:19.5px;line-height:1.75;font-weight:600;letter-spacing:-.1px}
+.qtext pre,.code{background:#0a1020;border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:13px 14px;overflow-x:auto;
+  font-family:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;font-size:14px;line-height:1.65;direction:ltr;text-align:left;margin:12px 0;color:#d7e2ff}
+.qtext code.inline{font-family:'IBM Plex Mono',ui-monospace,monospace;background:rgba(255,255,255,.09);padding:2px 6px;border-radius:6px;font-size:.88em;direction:ltr;display:inline-block}
+.opts{display:grid;gap:10px}
+.opt{position:relative;display:flex;align-items:center;gap:12px;width:100%;text-align:start;font-family:inherit;font-size:16.5px;line-height:1.6;font-weight:500;color:var(--txt);
+  background:rgba(255,255,255,.045);border:1.5px solid var(--stroke);border-radius:15px;padding:15px 15px;cursor:pointer;transition:.16s ease;
+  animation:optIn .34s backwards cubic-bezier(.2,.8,.2,1)}
+@keyframes optIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.opt .k{flex:0 0 30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:13.5px;font-weight:800;background:rgba(255,255,255,.08);color:#b9c5ea;transition:.16s}
+.opt .t{flex:1;min-width:0}
+.opt:hover:not(:disabled){background:rgba(255,255,255,.085);border-color:rgba(255,255,255,.2);transform:translateY(-1px)}
+.opt:disabled{cursor:default}
+.opt.correct{background:rgba(47,209,139,.14);border-color:rgba(47,209,139,.65);box-shadow:0 0 0 3px rgba(47,209,139,.10)}
+.opt.correct .k{background:var(--ok);color:#04150e}
+.opt.wrong{background:rgba(255,93,115,.13);border-color:rgba(255,93,115,.6)}
+.opt.wrong .k{background:var(--bad);color:#1b0409}
+.opt.dim{opacity:.45}
+.fb{margin-top:16px;border-radius:16px;padding:15px 16px;border:1px solid var(--stroke);background:rgba(255,255,255,.05);animation:screenIn .3s}
+.fb.ok{border-color:rgba(47,209,139,.45);background:rgba(47,209,139,.10)}
+.fb.bad{border-color:rgba(255,93,115,.45);background:rgba(255,93,115,.10)}
+.fb .head{display:flex;align-items:center;gap:9px;font-weight:800;font-size:16.5px}
+.fb .head .ico{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:15px;flex:0 0 auto}
+.fb.ok .head{color:#7df0bf}.fb.ok .head .ico{background:rgba(47,209,139,.22)}
+.fb.bad .head{color:#ffa3b0}.fb.bad .head .ico{background:rgba(255,93,115,.22)}
+.fb .exp{color:#c3cdea;font-size:14.5px;line-height:1.8;margin-top:9px}
+.fb .exp b{color:#fff}
+#nextBtn{margin-top:14px}
+
+/* ============ RESULT ============ */
+.result{padding:28px 20px;text-align:center;margin-top:8px}
+.ring{position:relative;width:170px;height:170px;margin:4px auto 6px}
+.ring svg{transform:rotate(-90deg)}
+.ring .track{stroke:rgba(255,255,255,.09)}
+.ring .bar{stroke:url(#grad);stroke-linecap:round;transition:stroke-dashoffset 1s cubic-bezier(.2,.8,.2,1)}
+.ring .in{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:2px}
+.ring .in b{font-size:38px;font-weight:800;letter-spacing:-1px;line-height:1}
+.ring .in span{font-size:12.5px;color:var(--muted);font-weight:600}
+.verdict{font-size:20px;font-weight:800;margin:8px 0 4px}
+.vsub{color:var(--muted);font-size:14.5px;line-height:1.7;margin:0 auto;max-width:38ch}
+.review{margin-top:18px;text-align:start}
+.review>h3{font-size:13.5px;color:var(--muted);margin:0 0 10px;font-weight:700}
+.ritem{border:1px solid var(--stroke);border-radius:14px;padding:14px 15px;background:rgba(255,255,255,.035);margin-bottom:9px}
+.ritem .rq{font-size:15px;line-height:1.7;font-weight:600;margin-bottom:9px}
+.ritem .ra{font-size:13.8px;line-height:1.7;display:flex;gap:8px;align-items:flex-start}
+.ritem .ra .lbl{color:var(--muted);flex:0 0 auto;font-weight:600}
+.ritem .ra.bad .val{color:#ffa3b0}
+.ritem .ra.ok .val{color:#7df0bf}
+.review empty{}
+.mt{margin-top:18px}
+.share{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;color:#9fb0dc;font-size:13.5px;font-weight:600;cursor:pointer;background:none;border:0;font-family:inherit;width:100%;padding:10px}
+.share:hover{color:#fff}
+canvas#confetti{position:fixed;inset:0;z-index:5;pointer-events:none}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.001s!important;transition-duration:.001s!important}}
+</style>
+</head>
+<body>
+<div class="bg"></div><div class="grid"></div>
+<canvas id="confetti"></canvas>
+<main id="app">
+
+  <!-- START -->
+  <section id="s-start" class="screen on">
+    <div class="card hero">
+      <div class="badge"><span class="dot"></span><span id="badgeTxt">TM112 · الفاينل — 4 يناير</span></div>
+      <h1>جرّب نفسك <span class="grad">قبل الامتحان</span></h1>
+      <p class="sub" id="heroSub">امتحان اختيارات زي الجزء الأول من ورقتك بالظبط: 10 أسئلة، 30 ثانية للسؤال، والإجابة الصح تظهر على طول لو غلطت.</p>
+      <div class="stats">
+        <div class="stat"><b id="stTotal">0</b><span>سؤال في البنك</span></div>
+        <div class="stat"><b>30</b><span>ثانية للسؤال</span></div>
+        <div class="stat"><b id="stNew">0</b><span>لسه ما شفتهاش</span></div>
+      </div>
+    </div>
+
+    <div class="sect">
+      <h3>اختار الموضوع</h3>
+      <div class="chips" id="topicChips"></div>
+    </div>
+
+    <div class="sect">
+      <h3>عدد الأسئلة</h3>
+      <div class="seg" id="countSeg">
+        <button class="chip" data-n="10" aria-pressed="true">10</button>
+        <button class="chip" data-n="20" aria-pressed="false">20</button>
+        <button class="chip" data-n="0" aria-pressed="false">الكل</button>
+      </div>
+    </div>
+
+    <div class="startfoot">
+      <button class="btn" id="startBtn">يلا نبدأ</button>
+      <div class="hint" id="startHint"></div>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="s-quiz" class="screen">
+    <div class="top">
+      <div class="pill">سؤال <b id="qNo">1</b> من <b id="qTot">10</b></div>
+      <div class="pill" id="scorePill">صح <b>0</b></div>
+      <div class="timerwrap" id="timerWrap">
+        <svg width="56" height="56" viewBox="0 0 56 56">
+          <circle class="track" cx="28" cy="28" r="24" fill="none" stroke-width="4"></circle>
+          <circle class="bar" id="timerBar" cx="28" cy="28" r="24" fill="none" stroke-width="4"></circle>
+        </svg>
+        <div class="num" id="timerNum">30</div>
+      </div>
+    </div>
+    <div class="pbar"><i id="pbarFill"></i></div>
+
+    <div class="card qcard">
+      <div class="qtag" id="qTag">موضوع</div>
+      <div class="qtext" id="qText"></div>
+    </div>
+
+    <div class="opts" id="opts"></div>
+    <div id="fbSlot"></div>
+    <button class="btn" id="nextBtn" style="display:none">السؤال اللي بعده</button>
+  </section>
+
+  <!-- RESULT -->
+  <section id="s-result" class="screen">
+    <div class="card result">
+      <div class="ring">
+        <svg width="170" height="170" viewBox="0 0 170 170">
+          <defs><linearGradient id="grad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#6d8cff"/><stop offset="100%" stop-color="#7ee7c7"/>
+          </linearGradient></defs>
+          <circle class="track" cx="85" cy="85" r="72" fill="none" stroke-width="10"></circle>
+          <circle class="bar" id="resBar" cx="85" cy="85" r="72" fill="none" stroke-width="10"></circle>
+        </svg>
+        <div class="in"><b id="resPct">0%</b><span id="resScore">0 / 0</span></div>
+      </div>
+      <div class="verdict" id="resVerdict"></div>
+      <p class="vsub" id="resSub"></p>
+    </div>
+    <div class="review" id="reviewBox"></div>
+    <div class="row mt">
+      <button class="btn" id="againBtn">امتحان تاني</button>
+      <button class="btn ghost" id="homeBtn">من الأول</button>
+    </div>
+    <button class="share" id="shareBtn">🔗 ابعت اللينك لأصحابك</button>
+  </section>
+
+</main>
+
+<script>window.BANK={"meta":{"title":"TM112 — امتحان تدريبي تفاعلي","badge":"TM112 · الفاينل — 4 يناير","subtitle":"امتحان اختيارات زي الجزء الأول من ورقتك بالظبط: 10 أسئلة، 30 ثانية للسؤال، والإجابة الصح تظهر على طول لو غلطت."},"questions":[{"id":"sec01","topic":"الأمن والتشفير","q":"Which of the following is a symmetric encryption algorithm?","options":["RSA","AES","Diffie-Hellman","SHA-256"],"answer":1,"explain":"AES هو التشفير المتماثل (نفس المفتاح للتشفير وفك التشفير). RSA غير متماثل، Diffie-Hellman اتفاق مفتاح، وSHA-256 دالة هاش."},{"id":"sec02","topic":"الأمن والتشفير","q":"A hashing collision occurs when:","options":["A file is deleted from the disk","Two different inputs produce the same hash","A password is encrypted twice","A hash is converted back to plaintext"],"answer":1,"explain":"التصادم = مدخلان مختلفان ينتجان نفس قيمة الهاش. وده ممكن نظريًا حتى مع دوال قوية."},{"id":"sec03","topic":"الأمن والتشفير","q":"What is the main purpose of adding a salt before hashing a password?","options":["To shorten the resulting hash","To make precomputed (rainbow-table) attacks far less useful","To encrypt the password with a public key","To allow the password to be recovered later"],"answer":1,"explain":"الملح قيمة عشوائية فريدة لكل كلمة مرور، فبتمنع جداول التخمين الجاهزة وتخلي كلمتين متساويتين لهما هاش مختلف."},{"id":"sec04","topic":"الأمن والتشفير","q":"Which of the following is NOT a property of a secure hash function?","options":["Fixed output length for a given algorithm","One-way (preimage resistant)","Reversible with the correct key","Collision resistant"],"answer":2,"explain":"الهاش مش قابل للعكس بمفتاح — ده الفرق الأساسي بينه وبين التشفير. التشفير هو اللي بيرجع بالمفتاح."},{"id":"sec05","topic":"الأمن والتشفير","q":"Which statement best describes the difference between hashing and encryption?","options":["Hashing is one-way; encryption is reversible with the key","Hashing is reversible; encryption is one-way","Both are always reversible","Hashing uses a key pair; encryption uses a single key"],"answer":0,"explain":"الهاش في اتجاه واحد ومش بيرجع الأصل، أما التشفير فرجوعه ممكن بالمفتاح الصح."},{"id":"sec06","topic":"الأمن والتشفير","q":"Which CIA principle means information is accessible to authorised users when they need it?","options":["Confidentiality","Integrity","Availability","Authorization"],"answer":2,"explain":"Availability = البيانات متاحة وقت الحاجة. مثال الانتهاك: هجوم DoS بيوقف الموقع."},{"id":"sec07","topic":"الأمن والتشفير","q":"A student changes a classmate's grade in the university system. Which part of the CIA triad is violated?","options":["Confidentiality","Integrity","Availability","Authentication"],"answer":1,"explain":"Integrity = البيانات تفضل صحيحة ومش متغيرة من غير تصريح. تغيير درجة انتهاك واضح."},{"id":"sec08","topic":"الأمن والتشفير","q":"Authentication differs from authorization because authentication:","options":["Decides what a user is allowed to do","Verifies who the user is","Encrypts the user's data","Logs the user's activity"],"answer":1,"explain":"Authentication = مين انت؟ Authorization = مسموح لك تعمل ايه؟ الاتنين ورا بعض بس مختلفين."},{"id":"sec09","topic":"الأمن والتشفير","q":"Two-factor authentication requires:","options":["Two different passwords","Two different usernames","Two different types of factor","Biometric verification only"],"answer":2,"explain":"2FA لازم نوعين مختلفين من العوامل (حاجة تعرفها + حاجة معاك مثلًا)، مش باسوردين من نفس النوع."},{"id":"sec10","topic":"الأمن والتشفير","q":"Which of these is an example of the 'something you have' authentication factor?","options":["A memorised PIN","A one-time code sent to your phone","Your fingerprint","Your username"],"answer":1,"explain":"الكود اللي بيوصل على تليفونك = something you have. الـPIN = something you know، والبصمة = something you are."},{"id":"sec11","topic":"الأمن والتشفير","q":"A group of compromised devices controlled remotely by an attacker is called a:","options":["Firewall","Botnet","Hash table","Partition"],"answer":1,"explain":"البوت نت شبكة أجهزة مخترقة بيتحكم فيها المهاجم، وبتُستخدم في DDoS والبريد المزعج ونشر البرمجيات الخبيثة."},{"id":"sec12","topic":"الأمن والتشفير","q":"Which type of malware encrypts a victim's files and demands payment?","options":["Adware","Ransomware","Worm","Rootkit"],"answer":1,"explain":"Ransomware بيقفل/يشفر البيانات ويطلب فدية، والدفع مش بيضمن استرجاعها."},{"id":"sec13","topic":"الأمن والتشفير","q":"What distinguishes a worm from a virus?","options":["A worm needs a host file to spread","A worm self-replicates across networks without attaching to another program","A worm only affects mobile phones","A worm is always harmless"],"answer":1,"explain":"الفيروس محتاج ملف/برنامج يلتصق بيه، أما الدودة بتنسخ نفسها وتنتشر على الشبكة لوحدها."},{"id":"sec14","topic":"الأمن والتشفير","q":"Malware disguised as legitimate software to trick a user into running it is called a:","options":["Trojan","Worm","Spyware","Rootkit"],"answer":0,"explain":"التروجان بيتنكر في شكل برنامج شرعي، والمستخدم هو اللي بيشغله بنفسه."},{"id":"sec15","topic":"الأمن والتشفير","q":"A deceptive email that leads a user to a fake login page is an example of:","options":["Phishing","Defragmentation","Checksum failure","Caching"],"answer":0,"explain":"Phishing هجوم هندسة اجتماعية بيدفعك تدخل بياناتك في صفحة مزيفة. راجع عنوان المرسل واللينك دايمًا."},{"id":"sec16","topic":"الأمن والتشفير","q":"A digital certificate mainly binds:","options":["A password to a username","An identity to a public key","A file to its checksum","A domain name to an IP address"],"answer":1,"explain":"الشهادة الرقمية تربط هوية معينة بمفتاح عام، وبتوقّعها جهة إصدار موثوقة (CA)."},{"id":"sec17","topic":"الأمن والتشفير","q":"What is the role of a Certification Authority (CA)?","options":["It encrypts all traffic on the internet","It is a trusted third party that issues digitally signed certificates","It stores users' passwords","It assigns IP addresses to websites"],"answer":1,"explain":"الـCA طرف موثوق بيصدر شهادات موقعة، والمتصفح بيثق فيها عشان يتأكد إن المفتاح العام بتاع الموقع فعلًا لصاحبه."},{"id":"sec18","topic":"الأمن والتشفير","q":"HTTPS protects the password you submit on a login page mainly by:","options":["Hiding the form from search engines","Encrypting the traffic between browser and server with TLS","Storing the password in the browser","Compressing the request"],"answer":1,"explain":"TLS بيشفّر الاتصال ويصادق على السيرفر، فالباسورد مش بيمشي على الشبكة كنص مقروء."},{"id":"sec19","topic":"الأمن والتشفير","q":"Which of the following is an asymmetric (public-key) algorithm?","options":["AES","RSA","DES","Blowfish"],"answer":1,"explain":"RSA غير متماثل (مفتاح عام وخاص). AES وDES متماثلين."},{"id":"sec20","topic":"الأمن والتشفير","q":"Diffie-Hellman is best described as:","options":["A symmetric block cipher","A key-agreement method","A hashing algorithm","A digital certificate format"],"answer":1,"explain":"Diffie-Hellman لاتفاق على مفتاح مشترك، مش خوارزمية تشفير للبيانات."},{"id":"sec21","topic":"الأمن والتشفير","q":"Key stretching (e.g. bcrypt, Argon2, PBKDF2) is used because it:","options":["Makes each password check deliberately slow, slowing large-scale guessing","Compresses the password before storing it","Encrypts the whole database","Removes the need for a salt"],"answer":0,"explain":"الهدف إن كل تخمين ياخد وقت، فالتخمين بالجملة يبقى مكلف جدًا على المهاجم."},{"id":"sec22","topic":"الأمن والتشفير","q":"A dictionary attack differs from a brute-force attack because it:","options":["Tries every possible combination of characters","Tries entries from a prepared list of likely passwords","Only attacks encrypted files","Requires physical access to the machine"],"answer":1,"explain":"القاموس بيجرب كلمات مرجحة من قائمة جاهزة، أما القوة الغاشمة فبتجرب كل الاحتمالات."},{"id":"sec23","topic":"الأمن والتشفير","q":"MD5 produces a hash of what length?","options":["64 bits","128 bits","256 bits","512 bits"],"answer":1,"explain":"MD5 مخرجها 128 بت (ثابت الطول دايمًا لأي مدخل)."},{"id":"sec24","topic":"الأمن والتشفير","q":"How should a system store user passwords?","options":["As plain text in the database","Encrypted with a shared secret key","As salted hashes using a suitable password-hashing algorithm","In a text file on the server"],"answer":2,"explain":"نخزن هاش مملّح، مش النص الأصلي. أي حد يوصل لقاعدة البيانات مايقدرش يقرأ كلمات المرور."},{"id":"sec25","topic":"الأمن والتشفير","q":"Which attack is a salt specifically designed to defeat?","options":["Precomputed rainbow-table lookups","A denial-of-service attack","Physical theft of the hard disk","A man-in-the-middle attack on TLS"],"answer":0,"explain":"الملح بيخلي نفس الباسورد يطلع هاش مختلف كل مرة، فالجداول الجاهزة بتبقى بلا قيمة."},{"id":"sec26","topic":"الأمن والتشفير","q":"DES is considered obsolete mainly because its effective key length is:","options":["16 bits","56 bits","128 bits","256 bits"],"answer":1,"explain":"DES مفتاحه الفعلي 56 بت بس، وده سهل التكسير دلوقتي. Triple DES أقوى لكنه مهجور برضه، والبديل AES."},{"id":"sec27","topic":"الأمن والتشفير","q":"A firewall is primarily used to:","options":["Scan files for viruses","Control network traffic and block unauthorised access","Back up data automatically","Encrypt files on the disk"],"answer":1,"explain":"الفايروول بيفلتر حركة الشبكة ويسمح أو يمنع الاتصالات حسب القواعد."},{"id":"sec28","topic":"الأمن والتشفير","q":"A DoS attack that makes a website unavailable is an attack on:","options":["Confidentiality","Integrity","Availability","Non-repudiation"],"answer":2,"explain":"الموقع اتعطل فبقى مش متاح للمستخدمين الشرعيين = انتهاك Availability."},{"id":"net01","topic":"الشبكات واللاسلكي","q":"A protocol is best defined as:","options":["A piece of hardware that connects two networks","A set of rules and formats that controls data exchange between computers","A type of network cable","A program that speeds up the internet"],"answer":1,"explain":"البروتوكول = قواعد وصيغ متفق عليها لتبادل البيانات بين الأجهزة."},{"id":"net02","topic":"الشبكات واللاسلكي","q":"What is the main role of IP (Internet Protocol)?","options":["Guarantee delivery of lost packets","Address and route packets across networks","Encrypt the data being sent","Convert analogue signals to digital"],"answer":1,"explain":"IP بيعنون الحزم ويوجّهها بين الشبكات. ضمان التوصيل مسؤولية TCP."},{"id":"net03","topic":"الشبكات واللاسلكي","q":"Which protocol provides reliable delivery and handles lost or out-of-order segments?","options":["IP","TCP","HTTP","ARP"],"answer":1,"explain":"TCP بيأسس اتصال وبيتابع الحزم ويطلب اللي ضاع. IP لوحده مش موثوق."},{"id":"net04","topic":"الشبكات واللاسلكي","q":"What is the difference between a router and a switch?","options":["A router forwards frames inside a LAN using MAC addresses; a switch forwards packets between networks","A router forwards packets between networks using IP addresses; a switch forwards frames within a LAN using MAC addresses","Both do exactly the same job","A switch connects networks; a router connects devices to a monitor"],"answer":1,"explain":"الراوتر بينقل بين الشبكات بالـIP، والسويتش بينقل جوه الشبكة المحلية بالـMAC."},{"id":"net05","topic":"الشبكات واللاسلكي","q":"In IPv4, each of the four numbers separated by dots can range from:","options":["0 to 15","0 to 255","1 to 100","0 to 1024"],"answer":1,"explain":"كل جزء 8 بت، فمداه من 0 لـ255، زي 192.168.1.10."},{"id":"net06","topic":"الشبكات واللاسلكي","q":"In packet switching, data is:","options":["Sent as one continuous stream over a dedicated line","Divided into packets that travel across networks and are reassembled at the destination","Compressed into a single frame","Encrypted before leaving the router"],"answer":1,"explain":"البيانات بتتقسم حزم، كل حزمة تمشي طريقها، وبعدين تتجمع تاني عند الوجهة."},{"id":"net07","topic":"الشبكات واللاسلكي","q":"Optical fibre carries data as:","options":["Electrical signals","Light","Radio waves","Magnetic fields"],"answer":1,"explain":"الألياف البصرية بتنقل البيانات في شكل ضوء. الكابل الكهربي إشارات كهربية، واللاسلكي موجات راديو."},{"id":"net08","topic":"الشبكات واللاسلكي","q":"Which three technical features are credited with the internet's success?","options":["Packets, addresses and protocols","Routers, switches and modems","Cables, satellites and towers","Passwords, certificates and firewalls"],"answer":0,"explain":"حزم تنقل أي خدمة على شبكة واحدة + عناوين عالمية + بروتوكولات تسمح بخدمات جديدة."},{"id":"net09","topic":"الشبكات واللاسلكي","q":"Wi-Fi is based on which family of standards?","options":["IEEE 802.3","IEEE 802.11","IEEE 1394","ISO 9001"],"answer":1,"explain":"الواي فاي عائلة 802.11. و802.3 هي الإيثرنت السلكية."},{"id":"net10","topic":"الشبكات واللاسلكي","q":"In an ad-hoc wireless network:","options":["All devices communicate through a central access point","Devices communicate directly with each other without a central access point","Devices must be connected by cables","Only one device can transmit at a time forever"],"answer":1,"explain":"Ad-hoc = مباشر بين الأجهزة. Infrastructure = عن طريق access point."},{"id":"net11","topic":"الشبكات واللاسلكي","q":"What is the role of an access point (AP) in an infrastructure wireless network?","options":["It stores the files shared on the network","It is the central device through which wireless devices communicate, often linking them to a wired network","It assigns MAC addresses to devices","It encrypts all traffic on the internet"],"answer":1,"explain":"الـAP نقطة مركزية بتوصل الأجهزة اللاسلكية ببعضها وبالشبكة السلكية."},{"id":"net12","topic":"الشبكات واللاسلكي","q":"Bluetooth is best suited for:","options":["Connecting devices over several kilometres","Connecting nearby peripherals such as headphones and keyboards","Replacing optical fibre backbones","Contactless payment at a few centimetres"],"answer":1,"explain":"بلوتوث للمدى القصير والأجهزة القريبة زي السماعات والكيبورد، واستهلاكه للطاقة منخفض."},{"id":"net13","topic":"الشبكات واللاسلكي","q":"A piconet is:","options":["A small network of connected Bluetooth devices","A type of internet cable","A cloud deployment model","A wireless encryption standard"],"answer":0,"explain":"البيكونت شبكة صغيرة من أجهزة بلوتوث متصلة ببعض."},{"id":"net14","topic":"الشبكات واللاسلكي","q":"Which technology is commonly used for contactless payments over a few centimetres?","options":["NFC","Wi-Fi","4G","Ethernet"],"answer":0,"explain":"NFC مداها سنتيمترات قليلة، ومناسبة للدفع والتقريب السريع."},{"id":"net15","topic":"الشبكات واللاسلكي","q":"Compared with NFC, Bluetooth generally:","options":["Works over a greater distance and supports ongoing connections such as audio","Works over a shorter distance only","Cannot connect two devices directly","Requires a wired connection"],"answer":0,"explain":"بلوتوث مدى أطول واتصال مستمر (سماعة مثلًا)، وNFC للمسة السريعة القصيرة جدًا."},{"id":"net16","topic":"الشبكات واللاسلكي","q":"Wi-Fi Direct allows devices to:","options":["Connect directly using Wi-Fi without a traditional access point","Connect only through a mobile network","Use Bluetooth instead of Wi-Fi","Share a single IP address"],"answer":0,"explain":"Wi-Fi Direct بيعمل اتصال مباشر بين الأجهزة من غير AP، وبسرعات أعلى من بلوتوث في ظروف مناسبة."},{"id":"net17","topic":"الشبكات واللاسلكي","q":"Which is an advantage of short-range communication?","options":["Signals are usually stronger, allowing higher data rates at lower power","It covers entire countries without infrastructure","It never needs pairing or setup","It cannot be intercepted"],"answer":0,"explain":"المدى القصير = إشارة أقوى ومعدل بيانات أعلى وتكلفة واستهلاك طاقة أقل. (ده سؤال متكرر في الامتحان.)"},{"id":"net18","topic":"الشبكات واللاسلكي","q":"IoT stands for:","options":["Internet of Technology","Internet of Things","Internal Operating Tool","Interconnection of Terminals"],"answer":1,"explain":"إنترنت الأشياء: أجهزة فيزيائية فيها حساسات واتصال بتبادل بيانات على الشبكة، زي الثرموستات الذكي والعدادات."},{"id":"net19","topic":"الشبكات واللاسلكي","q":"Which of these is the best example of an IoT device?","options":["A disconnected calculator","A smart thermostat that reports and adjusts temperature over a network","A printed photograph","A wired mouse"],"answer":1,"explain":"الجهاز لازم يكون فيه حساس/اتصال ويتبادل بيانات على الشبكة."},{"id":"net20","topic":"الشبكات واللاسلكي","q":"An ADC (analogue-to-digital converter) is used to:","options":["Convert digital data into sound waves","Convert a continuous analogue signal into digital values a computer can process","Amplify a radio signal","Compress video files"],"answer":1,"explain":"الـADC بيحوّل الإشارة التناظرية المستمرة لأرقام، زي صوت المايك."},{"id":"net21","topic":"الشبكات واللاسلكي","q":"Which smartphone component temporarily stores data used by running applications?","options":["Flash storage","RAM","Battery","RF antenna"],"answer":1,"explain":"الرام ذاكرة مؤقتة للبيانات والتطبيقات الشغالة، وبتمسح لما الجهاز يقفل. التخزين الدائم هو الفلاش."},{"id":"net22","topic":"الشبكات واللاسلكي","q":"What is the role of flash storage in a smartphone?","options":["It holds the OS, apps and files without needing power","It provides temporary working memory for running apps","It sends and receives radio signals","It converts analogue sound to digital"],"answer":0,"explain":"الفلاش تخزين غير متطاير: نظام التشغيل والتطبيقات والملفات بتفضل موجودة بعد إطفاء الجهاز."},{"id":"net23","topic":"الشبكات واللاسلكي","q":"The RF module in a smartphone is responsible for:","options":["Executing program instructions","Sending and receiving radio-frequency signals","Storing the operating system","Supplying electrical power"],"answer":1,"explain":"وحدة الـRF هي اللي بتشيل الاتصالات اللاسلكية: شبكة الموبايل، واي فاي، بلوتوث."},{"id":"net24","topic":"الشبكات واللاسلكي","q":"Which component executes the instructions and performs calculations in a smartphone?","options":["CPU","RAM","Battery","Flash memory"],"answer":0,"explain":"المعالج CPU هو اللي بينفذ التعليمات ويعمل الحسابات. الرام بتخزن مؤقتًا، والفلاش بيحفظ."},{"id":"net25","topic":"الشبكات واللاسلكي","q":"Which of the following is a common challenge of mobile devices?","options":["Unlimited battery life","Limited battery life and variable wireless coverage","Too much physical storage","No need for security"],"answer":1,"explain":"من التحديات: البطارية المحدودة، تغطية الشبكة المتغيرة، مخاطر الخصوصية، والموارد المحدودة."},{"id":"net26","topic":"الشبكات واللاسلكي","q":"Received wireless signal power is approximately proportional to:","options":["d squared","1/d squared","d","1/d"],"answer":1,"explain":"قانون التربيع العكسي: كثافة القدرة ∝ 1/d². لو المسافة اتضاعفت، القدرة بتبقى الربع."},{"id":"net27","topic":"الشبكات واللاسلكي","q":"If the reference distance is 1 unit, what fraction of the reference power is received at d = 5?","options":["1/5","1/10","1/25","1/50"],"answer":2,"explain":"1/d² = 1/5² = 1/25. متنساش تربّع المسافة قبل ما تقسم."},{"id":"net28","topic":"الشبكات واللاسلكي","q":"Which generation of mobile communications is described in the course as bringing convergence among cellular communication, Wi-Fi and IoT?","options":["2G","3G","4G","5G"],"answer":3,"explain":"الجيل الخامس 5G هو اللي بيتكلم عنه الكورس في سياق التقارب بين الخلوي والواي فاي وإنترنت الأشياء."},{"id":"os01","topic":"نظم التشغيل","q":"An operating system is best described as:","options":["An application for editing documents","System software that manages hardware and software resources and provides services to programs","A physical component inside the CPU","A type of network cable"],"answer":1,"explain":"نظام التشغيل سوفتوير نظامي بيدير الموارد (معالج، ذاكرة، أجهزة) وبيقدم خدمات للبرامج. أمثلة: ويندوز، ماك، لينكس، أندرويد."},{"id":"os02","topic":"نظم التشغيل","q":"Which OS component remains in memory while the computer is running and manages the CPU, memory and devices?","options":["Kernel","BIOS","Cache","Bootloader"],"answer":0,"explain":"الكرنل هو قلب النظام وبيفضل في الذاكرة طول فترة التشغيل. (سؤال متكرر.)"},{"id":"os03","topic":"نظم التشغيل","q":"What is the role of the BIOS/UEFI firmware at startup?","options":["It loads the user's applications","It performs basic hardware initialisation and begins the boot process","It stores the user's files permanently","It schedules processes while the system runs"],"answer":1,"explain":"الفيرموير بيجهز الهاردوير ويبدأ الإقلاع، وبعدين البوت لودر بيحمّل الكرنل."},{"id":"os04","topic":"نظم التشغيل","q":"A bootloader is:","options":["A small startup program that loads the operating-system kernel into memory","A background service that handles printing","A section of the hard disk used for backups","A chip that stores the BIOS"],"answer":0,"explain":"ترتيب الإقلاع: الفيرموير (BIOS/UEFI) → البوت لودر → تحميل الكرنل."},{"id":"os05","topic":"نظم التشغيل","q":"The purpose of a cache is to:","options":["Permanently store files after the computer is switched off","Keep copies of data or instructions likely to be needed soon, for faster access","Encrypt data before it is written to disk","Back up the operating system"],"answer":1,"explain":"الكاش صغير وسريع، ولو البيانات موجودة فيه (cache hit) الوصول بيبقى أسرع بكتير من المصدر الأبطأ."},{"id":"os06","topic":"نظم التشغيل","q":"A system daemon is:","options":["A background process that provides a service while the OS runs","A virus that hides in the boot sector","A type of user interface","A device driver for the keyboard"],"answer":0,"explain":"الـdaemon عملية في الخلفية بتقدم خدمة، زي خدمة الطباعة."},{"id":"os07","topic":"نظم التشغيل","q":"An interrupt is:","options":["A signal that an event needs the CPU's attention","A way of permanently deleting files","A type of network protocol","A command that shuts down the computer"],"answer":0,"explain":"المقاطعة بتنبه المعالج إن فيه حدث محتاج انتباهه. مقاطعة هاردوير من جهاز، ومقاطعة سوفتوير من برنامج."},{"id":"os08","topic":"نظم التشغيل","q":"A system call allows:","options":["A program to request a service from the operating system","A user to call another user over the network","The CPU to interrupt the hard disk","The BIOS to load the kernel"],"answer":0,"explain":"نداء النظام هو الطريقة اللي البرنامج بيطلب بيها خدمة من نظام التشغيل."},{"id":"os09","topic":"نظم التشغيل","q":"Which type of OS responds within strict timing limits, where missing a deadline can cause failure?","options":["Batch","Time-sharing","Hard real-time","Distributed"],"answer":2,"explain":"الـHard real-time لازم يلتزم بالوقت (زي التحكم في طيارة). الـSoft real-time التأخير بيقلل الجودة بس."},{"id":"os10","topic":"نظم التشغيل","q":"Video streaming where occasional delays reduce quality but do not cause total failure is an example of:","options":["A hard real-time system","A soft real-time system","A batch system","A distributed system"],"answer":1,"explain":"Soft real-time: المواعيد مهمة لكن التأخير بيأثر على الجودة مش على نجاح النظام."},{"id":"os11","topic":"نظم التشغيل","q":"Multiprogramming differs from multitasking in that multiprogramming:","options":["Keeps several jobs in memory so the CPU can run another when one waits, for example for I/O","Lets the user interact with several programs at once","Runs only one job at a time ever","Requires multiple physical CPUs"],"answer":0,"explain":"Multiprogramming بتحافظ على أكتر من شغل في الذاكرة والـCPU يشتغل على واحد لما التاني يستنى I/O. المالتيتاسكينج بتقسم وقت المعالج بين العمليات للمستخدم."},{"id":"os12","topic":"نظم التشغيل","q":"A process is best defined as:","options":["A program stored on disk","A program in execution","A file containing source code","A region of the hard disk"],"answer":1,"explain":"البرنامج تعليمات مخزنة (سلبي)، والعملية برنامج بيشتغل فعليًا."},{"id":"os13","topic":"نظم التشغيل","q":"CPU scheduling is the OS function that:","options":["Decides which ready process gets the CPU next and for how long","Assigns IP addresses to devices","Stores files in the correct folder","Encrypts data on the disk"],"answer":0,"explain":"الجدولة بتختار العملية الجاهزة اللي هتاخد المعالج، وبتساعد على مشاركة الوقت وبقاء النظام مستجيب."},{"id":"os14","topic":"نظم التشغيل","q":"Which of the following is part of memory management?","options":["Deciding which memory areas are in use and allocating memory to processes","Sending packets between networks","Scanning email for malware","Encoding video frames"],"answer":0,"explain":"إدارة الذاكرة بتتابع المستخدم منها، وبتقرر ايه يتحرك للذاكرة أو منها، وبتخصص وتحرر مساحة للعمليات."},{"id":"os15","topic":"نظم التشغيل","q":"Which statement about RAM and ROM is correct?","options":["RAM is volatile and loses its contents when power is off; ROM is non-volatile","RAM is non-volatile; ROM loses its contents when power is off","Both are volatile","Both are read-only"],"answer":0,"explain":"الرام متطايرة وبتحمل البرامج الشغالة، والروم بتحتفظ بمحتواها بدون كهرباء."},{"id":"os16","topic":"التخزين والقرص","q":"An HDD stores data:","options":["Magnetically on rotating platters","As electrical charges in flash cells","As light pulses","In RAM modules"],"answer":0,"explain":"الهارد التقليدي أقراص مغناطيسية بتلف، وفيه أجزاء متحركة. الـSSD فلاش بدون أجزاء متحركة."},{"id":"os17","topic":"التخزين والقرص","q":"Which of the following is an advantage of SSDs over HDDs?","options":["Lower cost per gigabyte","Higher capacity per drive in general","No moving parts, making them more resistant to shock","Easier recovery of deleted files"],"answer":2,"explain":"مفيش أجزاء متحركة = أسرع وأقاوم للصدمات. لكن السعر للجيجا غالبًا أعلى، والاسترجاع بعد الحذف أصعب بسبب TRIM."},{"id":"os18","topic":"التخزين والقرص","q":"What is the primary purpose of the TRIM command in SSDs?","options":["To defragment the drive for better performance","To inform the SSD which data blocks are no longer needed","To permanently delete all data using a magnetic field","To create a bit-for-bit copy of the drive"],"answer":1,"explain":"TRIM بتقول للـSSD إن البلوكات دي مش مستخدمة، فبيساعد على الأداء. TRIM مش وسيلة حذف آمن."},{"id":"os19","topic":"التخزين والقرص","q":"FAT is a file system structure that:","options":["Tracks disk clusters and their allocation","Stores the operating system kernel","Encrypts file contents","Holds the BIOS settings"],"answer":0,"explain":"FAT بتابع عناقيد القرص وتخصيصها. FAT32 أقصى حجم لملف واحد 4 جيجابايت."},{"id":"os20","topic":"التخزين والقرص","q":"In NTFS, the MFT is:","options":["A central structure holding records and metadata about files and directories","The area of the disk used for virtual memory","A list of deleted files only","The first sector of the disk containing the bootloader"],"answer":0,"explain":"الـMFT جدول مركزي في NTFS فيه سجلات وبيانات وصفية عن الملفات والمجلدات."},{"id":"os21","topic":"التخزين والقرص","q":"Disk slack space is:","options":["The space between tracks on a hard disk","Unused space in the last allocated cluster of a file","A password storage area","A CPU cache region"],"answer":1,"explain":"المساحة الضايعة = الجزء الفاضي في آخر عنقود مخصص للملف. مهمة في التحقيق الجنائي لأنها ممكن تحتوي بقايا بيانات."},{"id":"os22","topic":"التخزين والقرص","q":"A file has a logical size of 1,300 bytes and occupies a cluster of 2,048 bytes. What is the slack space?","options":["748 bytes","1,300 bytes","2,048 bytes","3,348 bytes"],"answer":0,"explain":"2048 − 1300 = 748 بايت مساحة ضايعة."},{"id":"os23","topic":"التخزين والقرص","q":"Why does ordinary file deletion not necessarily erase the file's contents?","options":["The OS only removes the directory reference or marks the space as available","The disk automatically keeps a backup copy","Deletion only works on SSDs","The file is moved to the cloud"],"answer":0,"explain":"الحذف العادي بيشيل الإشارة للملف أو بيحرر المساحة، والبيانات نفسها بتفضل لحد ما تتكتب عليها بيانات جديدة."},{"id":"os24","topic":"التخزين والقرص","q":"Which of the following is the usual software-based method for securely erasing data on an HDD?","options":["Running TRIM","Overwriting the data","Defragmenting the drive","Renaming the files"],"answer":1,"explain":"الكتابة فوق البيانات (overwriting) هي الحل البرمجي المعتاد للهارد المغناطيسي. TRIM للـSSD ومش حذف آمن."},{"id":"os25","topic":"التخزين والقرص","q":"Degaussing is:","options":["A suitable method for securely erasing SSDs","Using a strong magnetic field to disrupt magnetic data on media such as HDDs","A way of compressing files","A method of recovering deleted files"],"answer":1,"explain":"إزالة المغناطيسية بتشتغل على الوسائط المغناطيسية زي الهارد، ومش مناسبة لفلاش الـSSD."},{"id":"os26","topic":"التخزين والقرص","q":"Metadata is best described as:","options":["Data about data, such as file name, size and timestamps","A type of malware","The physical disk surface","A backup of the operating system"],"answer":0,"explain":"البيانات الوصفية معلومات عن الملف نفسه: الاسم، الحجم، المسار، تواريخ التعديل."},{"id":"os27","topic":"التخزين والقرص","q":"An image mounter is software that:","options":["Makes a disk image available to the OS as if it were a physical drive","Creates a photograph of the screen","Formats a new hard disk","Encrypts a disk image"],"answer":0,"explain":"برنامج بيقدّم ملف صورة القرص للنظام كأنه قرص فعلي، فتقدر تتصفح محتوياته."},{"id":"os28","topic":"التخزين والقرص","q":"Which method is used for the physical destruction of a storage medium to make its data inaccessible?","options":["Renaming the volume","Physically destroying the medium through an appropriate professional process","Running a defragmentation tool","Changing the file permissions"],"answer":1,"explain":"التدمير الفيزيائي (أو overwrite / degauss حسب نوع الوسيط) هو اللي بيمنع الوصول للبيانات نهائيًا."},{"id":"cld01","topic":"السحابة والموبايل","q":"Cloud computing is best described as:","options":["Storing files only on a local hard disk","Network access to computing resources such as servers, storage, platforms and applications hosted by a provider","A type of computer virus","A wireless communication standard"],"answer":1,"explain":"الحوسبة السحابية = الوصول عبر الشبكة لموارد عند مزوّد، من غير ما تملك الهاردوير بنفسك."},{"id":"cld02","topic":"السحابة والموبايل","q":"Which of the following is NOT one of the five essential characteristics of cloud computing?","options":["On-demand self-service","Resource pooling","Rapid elasticity","Vulnerability by design"],"answer":3,"explain":"الخمسة: on-demand self-service، broad network access، resource pooling، rapid elasticity، measured service."},{"id":"cld03","topic":"السحابة والموبايل","q":"On-demand self-service means the consumer can:","options":["Obtain resources such as server time or storage automatically without direct human interaction with the provider","Only request resources by phone during working hours","Use the service only from one device","Get unlimited free storage"],"answer":0,"explain":"العميل بياخد الموارد اللي محتاجها لوحده ووقت ما يحب، من غير تدخل بشري من المزوّد."},{"id":"cld04","topic":"السحابة والموبايل","q":"Resource pooling in cloud computing means:","options":["Each customer gets a dedicated physical server","The provider pools computing resources to serve multiple customers, assigning them dynamically","Data is stored in one fixed location","Resources are shared only inside one organisation"],"answer":1,"explain":"التجميع (multi-tenancy): موارد المزوّد بتتوزع وتُعاد توزيعها حسب الطلب بين عملاء كتير."},{"id":"cld05","topic":"السحابة والموبايل","q":"Rapid elasticity allows a cloud service to:","options":["Increase or decrease resources quickly to match demand","Keep resources fixed forever","Guarantee zero downtime","Store data without a network"],"answer":0,"explain":"المرونة السريعة: زيادة أو تقليل الموارد بسرعة حسب الحمل."},{"id":"cld06","topic":"السحابة والموبايل","q":"Measured service means:","options":["Resource use is monitored and reported, and usage may be billed according to consumption","The service is always free","Users are measured physically for access","Data is measured in centimetres"],"answer":0,"explain":"الاستخدام بيتقاس ويتسجل، والفاتورة غالبًا على قد الاستهلاك."},{"id":"cld07","topic":"السحابة والموبايل","q":"A private cloud is:","options":["Infrastructure used exclusively by one organisation","Infrastructure shared by the general public","A cloud shared by organisations with common requirements","A combination of public and private clouds"],"answer":0,"explain":"السحابة الخاصة لمنظمة واحدة بس. العامة للجمهور، والمجتمعية لمنظمات ليها احتياجات مشتركة."},{"id":"cld08","topic":"السحابة والموبايل","q":"A cloud shared by several organisations with common security or policy requirements is called a:","options":["Public cloud","Community cloud","Hybrid cloud","Personal cloud"],"answer":1,"explain":"Community cloud = منظمات ليها متطلبات أو اهتمامات مشتركة."},{"id":"cld09","topic":"السحابة والموبايل","q":"A hybrid cloud is:","options":["A cloud with no security","A combination of two or more distinct cloud infrastructures that remain separate but are connected","A cloud used only by one person","A cloud hosted on a phone"],"answer":1,"explain":"الهجين = أكتر من سحابة (عامة وخاصة مثلًا) منفصلين لكن متوصلين."},{"id":"cld10","topic":"السحابة والموبايل","q":"Which cloud service model provides virtual machines, networks and storage to customers?","options":["SaaS","PaaS","IaaS","NFC"],"answer":2,"explain":"IaaS = بنية تحتية (أجهزة افتراضية وشبكات وتخزين). العميل بيدير نظام التشغيل والتطبيقات."},{"id":"cld11","topic":"السحابة والموبايل","q":"Which cloud model lets developers build, test and deploy applications without managing the underlying servers and operating systems?","options":["IaaS","PaaS","SaaS","DaaS"],"answer":1,"explain":"PaaS = منصة تطوير جاهزة. لو السؤال قال \"من غير ما تدير السيرفرات\" فالإجابة PaaS مش IaaS."},{"id":"cld12","topic":"السحابة والموبايل","q":"Webmail and online document editors are examples of:","options":["IaaS","PaaS","SaaS","On-premise software"],"answer":2,"explain":"SaaS = برنامج جاهز بيستخدمه العميل من المتصفح، المزوّد بيدير كل حاجة."},{"id":"cld13","topic":"السحابة والموبايل","q":"Downtime refers to:","options":["A period when a service is unavailable","A period when a service is available","The time taken to upload a file","The cost of cloud storage"],"answer":0,"explain":"Downtime = الخدمة واقفة. Uptime = الخدمة شغالة ومتاحة."},{"id":"cld14","topic":"السحابة والموبايل","q":"Which is a genuine risk of relying on cloud services?","options":["You always own the physical hardware","You depend on the provider and network availability and may have less direct control","Data can never be backed up","Cloud services cannot scale"],"answer":1,"explain":"من المخاطر: الاعتماد على المزوّد والشبكة، وتحكم أقل مباشر في البنية والنسخ الاحتياطي والاستعادة."},{"id":"cld15","topic":"السحابة والموبايل","q":"Processing data close to where it is generated is called:","options":["Edge computing","Cold storage","Batch printing","Defragmentation"],"answer":0,"explain":"الحوسبة الطرفية بتحط المعالجة قريب من مصدر البيانات، فبتقلل التأخير واستهلاك الشبكة."},{"id":"cld16","topic":"السحابة والموبايل","q":"Which statement about a cloud provider's responsibility in IaaS is correct?","options":["The provider manages the customer's applications","The provider manages the underlying infrastructure while the customer manages operating systems and applications","The customer manages the physical data centre","Nobody manages anything"],"answer":1,"explain":"في IaaS المزوّد بيدير الهاردوير والبنية، والعميل بيدير نظام التشغيل والتطبيقات."},{"id":"calc01","topic":"الحسابات","q":"What is the denary value of the binary number 1101.101?","options":["13.625","13.125","11.625","13.5"],"answer":0,"explain":"الجزء الصحيح 1101 = 8+4+1 = 13، والكسر .101 = 0.5+0.125 = 0.625. الإجابة 13.625."},{"id":"calc02","topic":"الحسابات","q":"The binary fraction .101 equals which denary value?","options":["0.125","0.5","0.625","0.75"],"answer":2,"explain":"1/2 + 1/8 = 0.5 + 0.125 = 0.625. الخانات بعد العلامة هي 1/2، 1/4، 1/8."},{"id":"calc03","topic":"الحسابات","q":"In the binary number 101.01, what is the place value of the last digit?","options":["1/2","1/4","1/8","2"],"answer":1,"explain":"أول خانة بعد العلامة 1/2، والتانية 1/4. فـ101.01 = 5.25."},{"id":"calc04","topic":"الحسابات","q":"If the distance between a transmitter and receiver doubles, the received power density becomes:","options":["Double","Half","One quarter","Unchanged"],"answer":2,"explain":"قانون التربيع العكسي: (1/2)² = 1/4. القدرة بتبقى الربع."},{"id":"calc05","topic":"الحسابات","q":"If received power is proportional to 1/d², what fraction of the reference power is received at d = 4 (reference distance 1)?","options":["1/4","1/8","1/16","1/2"],"answer":2,"explain":"1/4² = 1/16. ده سؤال اتكرر في الامتحانات بنفس الشكل."},{"id":"calc06","topic":"كشف الأخطاء","q":"The data 1011 is to be sent with even parity. What parity bit should be added?","options":["0","1","It cannot be determined","Two bits are needed"],"answer":1,"explain":"1011 فيها ثلاث وحدات، فلو ضفنا 1 يبقى المجموع أربعة (زوجي) = even parity."},{"id":"calc07","topic":"كشف الأخطاء","q":"Which statement about a simple parity check is correct?","options":["It can correct any single-bit error","It detects many single-bit errors but cannot locate or correct them","It detects and corrects two-bit errors","It replaces the need for a checksum in all cases"],"answer":1,"explain":"الباريتي كشف بس، مش تصحيح، وممكن تفوتها أخطاء بعدد زوجي من البتات."},{"id":"calc08","topic":"كشف الأخطاء","q":"A checksum is used to:","options":["Correct any error in a data block","Detect possible corruption by comparing a recalculated value with the one sent","Encrypt the data block","Compress the data block"],"answer":1,"explain":"المرسل بيحسب قيمة ويبعتها مع البيانات، والمستقبل يعيد الحساب ويقارن. اختلاف = احتمال تلف."},{"id":"calc09","topic":"كشف الأخطاء","q":"Which method can identify the position of a single-bit error and correct it?","options":["Simple parity","Checksum","Hamming code","Run-length encoding"],"answer":2,"explain":"كود هامنج بيستخدم بتات فحص في مواقع محسوبة، والنتيجة (syndrome) بتحدد مكان الخطأ وتصلحه."},{"id":"calc10","topic":"كشف الأخطاء","q":"Which pairing is correct?","options":["Parity check corrects errors; Hamming code only detects them","Parity check detects errors; Hamming code can correct a single-bit error","Both only compress data","Neither is used in data transmission"],"answer":1,"explain":"باريتي وتشيك سم = كشف. هامنج (الأساسي) = تصحيح خطأ بت واحد."},{"id":"media01","topic":"وسائط وبيانات وواجهات","q":"How many colours can be represented with 8 bits per pixel?","options":["8","64","256","512"],"answer":2,"explain":"2^8 = 256 لون. القاعدة: n بت = 2^n قيمة."},{"id":"media02","topic":"وسائط وبيانات وواجهات","q":"An RGB image typically uses how many bits per pixel?","options":["8","16","24","32"],"answer":2,"explain":"RGB = 8 بت لكل لون أساسي × 3 = 24 بت للبكسل."},{"id":"media03","topic":"وسائط وبيانات وواجهات","q":"An image is 100 × 240 pixels at 3 bits per pixel. What is its size in bytes?","options":["9,000 bytes","3,000 bytes","72,000 bytes","24,000 bytes"],"answer":0,"explain":"100×240 = 24,000 بكسل × 3 = 72,000 بت ÷ 8 = 9,000 بايت."},{"id":"media04","topic":"وسائط وبيانات وواجهات","q":"Which pair are lossless compression formats?","options":["JPEG and MP3","ZIP and GIF","MP3 and MP4","JPEG and ZIP"],"answer":1,"explain":"Lossless بيسترجع البيانات بالظبط (ZIP، GIF). Lossy بيفقد جزء محسوب (JPEG، MP3)."},{"id":"media05","topic":"وسائط وبيانات وواجهات","q":"In digitising sound, sampling means:","options":["Measuring the amplitude at regular time intervals","Rounding each sample to a voltage band","Compressing the audio file","Removing background noise"],"answer":0,"explain":"العينات = قياس السعة على فترات منتظمة، وعدد العينات في الثانية هو sampling rate. التحويل لأرقام = quantization."},{"id":"media06","topic":"وسائط وبيانات وواجهات","q":"Vector graphics are best suited for:","options":["Photographs with fine detail","Regular shapes such as logos and diagrams, with small file sizes","Raw audio recording","Video streaming"],"answer":1,"explain":"الفيكتور بيخزن الأشكال رياضيًا (نقط وخطوط)، فملفاته صغيرة وسهلة التحريك، لكن مش مناسبة للصور الفوتوغرافية."},{"id":"media07","topic":"وسائط وبيانات وواجهات","q":"The internet differs from the World Wide Web because the internet is:","options":["A software service for browsing pages","The global network of networks (the infrastructure)","A search engine","A programming language"],"answer":1,"explain":"الإنترنت هو البنية التحتية (شبكة الشبكات)، والويب خدمة سوفتوير مبنية فوقها."},{"id":"media08","topic":"وسائط وبيانات وواجهات","q":"Which of the following is one of the 'Vs' used to describe big data?","options":["Volume","Velocity","Variety","All of the above"],"answer":3,"explain":"الـVs بتاعة البيج داتا: Volume، Velocity، Variety (وأحيانًا Veracity)."},{"id":"media09","topic":"وسائط وبيانات وواجهات","q":"In interface design, 'feedback' means:","options":["Making clear what an element is used for","Making clear what action has just been achieved","Making the interface as simple as possible","Grouping related commands together"],"answer":1,"explain":"Feedback = يوضح إيه اللي حصل (صوت، تغير لون). Visibility = العنصر بيُستخدم في إيه، وAffordance = إزاي تستخدمه."},{"id":"media10","topic":"وسائط وبيانات وواجهات","q":"A command-line interface (CLI) differs from a graphical user interface (GUI) because a CLI:","options":["Uses text commands rather than graphical elements","Requires a mouse","Cannot be used on servers","Is always easier for beginners"],"answer":0,"explain":"الـCLI نصي وأوامر مكتوبة، والـGUI عناصر رسومية. الـGUI خلت الاستخدام ممكن لغير المتخصصين."},{"id":"media11","topic":"وسائط وبيانات وواجهات","q":"Which of these is a flat (non-relational) database?","options":["A single spreadsheet-style table","A set of linked tables with keys","A cloud storage bucket","A hashed password file"],"answer":0,"explain":"القاعدة المسطحة = جدول واحد زي الشيت. مشاكلها: تكرار البيانات وحقول فاضية بتاخد مساحة."},{"id":"media12","topic":"وسائط وبيانات وواجهات","q":"In a relational database, a record corresponds to:","options":["A column","A row","A file on disk","A query"],"answer":1,"explain":"الصف = record، والعمود = field. القاعدة العلائقية بتربط جداول بمفاتيح."}]};</script>
+<script>
+(function(){
+  "use strict";
+  var $=function(s,r){return (r||document).querySelector(s)};
+  var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+  var BANK=window.BANK||{meta:{},questions:[]};
+  var QS=BANK.questions||[];
+  var SEEN_KEY='mq_seen_v1', BEST_KEY='mq_best_v1';
+  var PER_Q=30;
+
+  function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+  function fmt(t){
+    var parts=String(t==null?'':t).split('```');
+    return parts.map(function(p,i){
+      if(i%2===1) return '<pre class="code">'+esc(p.replace(/^\n/,'').replace(/\n$/,''))+'</pre>';
+      return esc(p).replace(/`([^`]+)`/g,'<code class="inline">$1</code>').replace(/\n/g,'<br>');
+    }).join('');
+  }
+  function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+
+  var seen={};
+  try{ seen=JSON.parse(localStorage.getItem(SEEN_KEY)||'{}')||{} }catch(e){ seen={} }
+  function saveSeen(){ try{ localStorage.setItem(SEEN_KEY,JSON.stringify(seen)) }catch(e){} }
+
+  var topics=[];
+  QS.forEach(function(q){ if(topics.indexOf(q.topic)<0) topics.push(q.topic) });
+
+  var st={topic:'all',count:10,round:[],idx:0,answers:[],locked:false,deadline:0,timerId:null,correct:0};
+
+  function screen(id){
+    $$('.screen').forEach(function(s){s.classList.remove('on')});
+    var el=$('#'+id); el.classList.remove('on'); void el.offsetWidth; el.classList.add('on');
+    window.scrollTo({top:0,behavior:'instant'});
+  }
+
+  /* ---------- start screen ---------- */
+  function countFor(topic){
+    return QS.filter(function(q){return topic==='all'||q.topic===topic}).length;
+  }
+  function unseenFor(topic){
+    return QS.filter(function(q){return (topic==='all'||q.topic===topic)&&!seen[q.id]}).length;
+  }
+  function renderStart(){
+    $('#badgeTxt').textContent=BANK.meta.badge||'تدريب';
+    $('#heroSub').innerHTML=fmt(BANK.meta.subtitle||'');
+    var chips=$('#topicChips'); chips.innerHTML='';
+    var all=document.createElement('button');
+    all.className='chip'; all.setAttribute('aria-pressed',String(st.topic==='all'));
+    all.innerHTML='كل حاجة <small>'+QS.length+'</small>';
+    all.onclick=function(){ st.topic='all'; renderStart() };
+    chips.appendChild(all);
+    topics.forEach(function(t){
+      var b=document.createElement('button');
+      b.className='chip'; b.setAttribute('aria-pressed',String(st.topic===t));
+      b.innerHTML=esc(t)+' <small>'+countFor(t)+'</small>';
+      b.onclick=function(){ st.topic=t; renderStart() };
+      chips.appendChild(b);
+    });
+    $('#stTotal').textContent=countFor(st.topic);
+    $('#stNew').textContent=unseenFor(st.topic);
+    var pool=countFor(st.topic), newOnes=unseenFor(st.topic);
+    $('#startBtn').textContent='يلا نبدأ';
+    $('#startHint').innerHTML= newOnes===0
+      ? 'خلصت كل أسئلة الموضوع ده 👏 — هنعيدها من الأول من غير تكرار جوه الامتحان.'
+      : 'هنجيب لك '+Math.min(st.count||pool,newOnes)+' سؤال من غير تكرار.';
+  }
+  $$('#countSeg .chip').forEach(function(b){
+    b.onclick=function(){
+      $$('#countSeg .chip').forEach(function(x){x.setAttribute('aria-pressed','false')});
+      b.setAttribute('aria-pressed','true');
+      st.count=parseInt(b.dataset.n,10)||0;
+      renderStart();
+    };
+  });
+
+  /* ---------- build a round ---------- */
+  function buildRound(){
+    var pool=QS.filter(function(q){return st.topic==='all'||q.topic===st.topic});
+    var fresh=pool.filter(function(q){return !seen[q.id]});
+    if(fresh.length===0){
+      // everything in this pool has been seen: start the cycle again
+      pool.forEach(function(q){ delete seen[q.id] });
+      saveSeen();
+      fresh=pool.slice();
+    }
+    var n=st.count>0?Math.min(st.count,fresh.length):fresh.length;
+    var pick=shuffle(fresh.slice()).slice(0,n);
+    st.round=pick.map(function(q){
+      var idx=q.options.map(function(_,i){return i});
+      shuffle(idx);
+      return {q:q,order:idx};
+    });
+    st.idx=0; st.answers=[]; st.correct=0; st.locked=false;
+  }
+
+  /* ---------- quiz ---------- */
+  var C=2*Math.PI*24;
+  $('#timerBar').style.strokeDasharray=C;
+  function setTimer(sec){
+    var frac=Math.max(0,Math.min(1,sec/PER_Q));
+    $('#timerBar').style.strokeDashoffset=(C*(1-frac)).toFixed(2);
+    $('#timerNum').textContent=Math.ceil(sec);
+    var w=$('#timerWrap');
+    w.classList.toggle('mid',sec<=12&&sec>6);
+    w.classList.toggle('low',sec<=6);
+  }
+  function stopTimer(){ if(st.timerId){clearInterval(st.timerId);st.timerId=null} }
+
+  function renderQ(){
+    var item=st.round[st.idx], q=item.q;
+    st.locked=false;
+    $('#qNo').textContent=st.idx+1;
+    $('#qTot').textContent=st.round.length;
+    $('#scorePill').innerHTML='صح <b>'+st.correct+'</b>';
+    $('#pbarFill').style.width=((st.idx)/st.round.length*100)+'%';
+    $('#qTag').textContent=q.topic||'سؤال';
+    $('#qText').innerHTML=fmt(q.q);
+    var box=$('#opts'); box.innerHTML='';
+    var letters=['أ','ب','ج','د','هـ','و'];
+    item.order.forEach(function(optIndex,pos){
+      var b=document.createElement('button');
+      b.className='opt'; b.style.animationDelay=(pos*55)+'ms';
+      b.innerHTML='<span class="k">'+letters[pos]+'</span><span class="t">'+fmt(q.options[optIndex])+'</span>';
+      b.onclick=function(){ answer(pos) };
+      box.appendChild(b);
+    });
+    $('#fbSlot').innerHTML='';
+    $('#nextBtn').style.display='none';
+    setTimer(PER_Q);
+    st.deadline=Date.now()+PER_Q*1000;
+    stopTimer();
+    st.timerId=setInterval(function(){
+      var left=(st.deadline-Date.now())/1000;
+      setTimer(left);
+      if(left<=0){ stopTimer(); answer(-1) }
+    },100);
+  }
+
+  function answer(pos){
+    if(st.locked) return;
+    st.locked=true; stopTimer();
+    var item=st.round[st.idx], q=item.q;
+    var chosen=pos<0?null:item.order[pos];
+    var ok=chosen!==null && chosen===q.answer;
+    if(ok) st.correct++;
+    st.answers.push({q:q,chosen:chosen,ok:ok});
+    seen[q.id]=1; saveSeen();
+
+    $$('#opts .opt').forEach(function(b,i){
+      b.disabled=true;
+      if(i===pos) b.classList.add(ok?'correct':'wrong');
+      if(!ok && i===item.order.indexOf(q.answer)) b.classList.add('correct');
+      if(!ok && i!==pos && i!==item.order.indexOf(q.answer)) b.classList.add('dim');
+    });
+    $('#scorePill').innerHTML='صح <b>'+st.correct+'</b>';
+    var letters=['أ','ب','ج','د','هـ','و'];
+    var correctLetter=letters[item.order.indexOf(q.answer)];
+    var correctText=q.options[q.answer];
+    var head, cls, exp='';
+    if(ok){ head='<div class="head"><span class="ico">✓</span> صح عليك</div>'; cls='ok' }
+    else if(pos<0){ head='<div class="head"><span class="ico">⏱</span> خلص الوقت</div>'; cls='bad' }
+    else { head='<div class="head"><span class="ico">✕</span> غلط</div>'; cls='bad' }
+    if(!ok){
+      exp='<div class="exp"><b>الإجابة الصح: '+correctLetter+')</b> '+fmt(correctText)+(q.explain?'<br>'+fmt(q.explain):'')+'</div>';
+    }else if(q.explain){
+      exp='<div class="exp">'+fmt(q.explain)+'</div>';
+    }
+    $('#fbSlot').innerHTML='<div class="fb '+cls+'">'+head+exp+'</div>';
+    var btn=$('#nextBtn');
+    btn.textContent = st.idx+1>=st.round.length ? 'شوف النتيجة' : 'السؤال اللي بعده';
+    btn.style.display='block';
+    if(navigator.vibrate) try{navigator.vibrate(ok?18:[12,40,12])}catch(e){}
+    if(ok) setTimeout(function(){ if(st.locked && $('#s-quiz').classList.contains('on')) next() },1400);
+  }
+
+  function next(){
+    if(st.idx+1>=st.round.length){ finish(); return }
+    st.idx++; renderQ();
+  }
+  $('#nextBtn').onclick=next;
+
+  /* ---------- result ---------- */
+  function finish(){
+    stopTimer();
+    var total=st.round.length, c=st.correct, pct=Math.round(c/total*100);
+    $('#resPct').textContent=pct+'%';
+    $('#resScore').textContent=c+' / '+total;
+    var R=2*Math.PI*72;
+    var bar=$('#resBar');
+    bar.style.strokeDasharray=R; bar.style.strokeDashoffset=R;
+    setTimeout(function(){ bar.style.strokeDashoffset=(R*(1-pct/100)).toFixed(1) },60);
+    var v,s;
+    if(pct>=90){v='ممتاز 🔥';s='جاهز للامتحان. جرّب مجموعة تانية عشان تغطي باقي الأسئلة.'}
+    else if(pct>=75){v='حلو جدًا 👏';s='قرّبت. راجع الأخطاء اللي تحت وأعد الامتحان.'}
+    else if(pct>=50){v='محتاج مراجعة';s='شوف الأخطاء تحت كويس، وبعدها جرّب تاني — كل مرة بتبقى أسهل.'}
+    else {v='لسه بدري';s='متقلقش. اقرأ الإجابات الصح تحت، وارجع للجزء اللي فيها، وبعدها جرّب تاني.'}
+    $('#resVerdict').textContent=v; $('#resSub').textContent=s;
+
+    var wrong=st.answers.filter(function(a){return !a.ok});
+    var box=$('#reviewBox');
+    if(wrong.length){
+      box.innerHTML='<h3>راجع الأخطاء ('+wrong.length+')</h3>'+wrong.map(function(a){
+        var letters=['أ','ب','ج','د','هـ','و'];
+        var ci=a.q.options.indexOf(a.q.options[a.q.answer]);
+        return '<div class="ritem"><div class="rq">'+fmt(a.q.q)+'</div>'+
+          '<div class="ra ok"><span class="lbl">الصح:</span><span class="val">'+fmt(a.q.options[a.q.answer])+'</span></div>'+
+          (a.chosen!==null?'<div class="ra bad"><span class="lbl">انت اخترت:</span><span class="val">'+fmt(a.q.options[a.chosen])+'</span></div>':'<div class="ra bad"><span class="lbl">انت اخترت:</span><span class="val">مفيش (خلص الوقت)</span></div>')+
+          (a.q.explain?'<div class="ra"><span class="lbl">ليه:</span><span class="val">'+fmt(a.q.explain)+'</span></div>':'')+
+        '</div>';
+      }).join('');
+    } else {
+      box.innerHTML='<h3>مفيش أخطاء 🎯</h3>';
+    }
+    $('#pbarFill').style.width='100%';
+    screen('s-result');
+    if(pct>=80) confetti();
+  }
+
+  function confetti(){
+    var cv=$('#confetti'); if(!cv||window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var ctx=cv.getContext('2d'); var W=cv.width=innerWidth, H=cv.height=innerHeight;
+    var cols=['#6d8cff','#a78bfa','#7ee7c7','#ffd166','#ff8fa3'];
+    var ps=[]; for(var i=0;i<90;i++) ps.push({x:Math.random()*W,y:-20-Math.random()*H*0.4,r:3+Math.random()*4,
+      vy:2+Math.random()*3,vx:-1+Math.random()*2,c:cols[i%cols.length],a:Math.random()*6.28,va:-.1+Math.random()*.2});
+    var t0=Date.now();
+    (function loop(){
+      ctx.clearRect(0,0,W,H);
+      ps.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.a+=p.va;
+        ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.a);ctx.fillStyle=p.c;ctx.globalAlpha=.9;
+        ctx.fillRect(-p.r/2,-p.r/2,p.r,p.r*1.6);ctx.restore()});
+      if(Date.now()-t0<2600) requestAnimationFrame(loop); else ctx.clearRect(0,0,W,H);
+    })();
+  }
+
+  /* ---------- wiring ---------- */
+  $('#startBtn').onclick=function(){ buildRound(); if(!st.round.length) return; screen('s-quiz'); renderQ() };
+  $('#againBtn').onclick=function(){ buildRound(); screen('s-quiz'); renderQ() };
+  $('#homeBtn').onclick=function(){ renderStart(); screen('s-start') };
+  $('#shareBtn').onclick=function(){
+    var url=location.href.split('#')[0];
+    if(navigator.share){ navigator.share({title:document.title,text:'جرّب الامتحان التفاعلي ده',url:url}).catch(function(){}) }
+    else if(navigator.clipboard){ navigator.clipboard.writeText(url).then(function(){ $('#shareBtn').textContent='✅ اتنسخ اللينك' }) }
+  };
+  document.addEventListener('keydown',function(e){
+    if(!$('#s-quiz').classList.contains('on')) return;
+    if(e.key>='1'&&e.key<='4'){ var i=parseInt(e.key,10)-1; var bs=$$('#opts .opt'); if(bs[i]&&!bs[i].disabled) bs[i].click() }
+    if((e.key==='Enter'||e.key===' ')&&$('#nextBtn').style.display!=='none'){ e.preventDefault(); next() }
+  });
+
+  renderStart();
+})();
+</script>
+</body>
+</html>
