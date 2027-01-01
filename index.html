@@ -221,7 +221,7 @@ canvas#confetti{position:fixed;inset:0;z-index:5;pointer-events:none}
   <!-- QUIZ -->
   <section id="s-quiz" class="screen">
     <div class="top">
-      <div class="pill">Question <b id="qNo">1</b> of <b id="qTot">10</b></div>
+      <div class="pill">سؤال <b id="qNo">1</b> من <b id="qTot">10</b></div>
       <div class="pill" id="scorePill">صح <b>0</b></div>
       <div class="timerwrap" id="timerWrap">
         <svg width="56" height="56" viewBox="0 0 56 56">
@@ -240,7 +240,7 @@ canvas#confetti{position:fixed;inset:0;z-index:5;pointer-events:none}
 
     <div class="opts" id="opts"></div>
     <div id="fbSlot"></div>
-    <button class="btn" id="nextBtn" style="display:none">Next question</button>
+    <button class="btn" id="nextBtn" style="display:none">السؤال اللي بعده</button>
   </section>
 
   <!-- RESULT -->
@@ -447,16 +447,16 @@ canvas#confetti{position:fixed;inset:0;z-index:5;pointer-events:none}
     var correctText=q.options[q.answer];
     var head, cls, exp='';
     if(ok){ head='<div class="head"><span class="ico">✓</span> Correct</div>'; cls='ok' }
-    else if(pos<0){ head='<div class="head"><span class="ico">⏱</span> Time&rsquo;s up</div>'; cls='bad' }
+    else if(pos<0){ head='<div class="head"><span class="ico">⏱</span> خلص الوقت</div>'; cls='bad' }
     else { head='<div class="head"><span class="ico">✕</span> Wrong</div>'; cls='bad' }
     if(!ok){
-      exp='<div class="exp"><b>Correct answer: '+correctLetter+'</b> — '+fmt(correctText)+(q.explain?'<br>'+fmt(q.explain):'')+'</div>';
+      exp='<div class="exp"><b>الإجابة الصح: '+correctLetter+'</b> — '+fmt(correctText)+(q.explain?'<br>'+fmt(q.explain):'')+'</div>';
     }else if(q.explain){
       exp='<div class="exp">'+fmt(q.explain)+'</div>';
     }
     $('#fbSlot').innerHTML='<div class="fb '+cls+'">'+head+exp+'</div>';
     var btn=$('#nextBtn');
-    btn.textContent = st.idx+1>=st.round.length ? 'See results' : 'Next question';
+    btn.textContent = st.idx+1>=st.round.length ? 'شوف النتيجة' : 'السؤال اللي بعده';
     btn.style.display='block';
     if(navigator.vibrate) try{navigator.vibrate(ok?18:[12,40,12])}catch(e){}
     if(ok) setTimeout(function(){ if(st.locked && $('#s-quiz').classList.contains('on')) next() },1400);
