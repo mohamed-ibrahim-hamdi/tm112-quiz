@@ -400,7 +400,7 @@ canvas#confetti{position:fixed;inset:0;z-index:5;pointer-events:none}
     st.locked=false;
     $('#qNo').textContent=st.idx+1;
     $('#qTot').textContent=st.round.length;
-    $('#scorePill').innerHTML='صح <b>'+st.correct+'</b>';
+    $('#scorePill').innerHTML='Correct: <b>'+st.correct+'</b>';
     $('#pbarFill').style.width=((st.idx)/st.round.length*100)+'%';
     $('#qTag').textContent=q.topic||'سؤال';
     $('#qText').innerHTML=fmt(q.q);
@@ -441,14 +441,14 @@ canvas#confetti{position:fixed;inset:0;z-index:5;pointer-events:none}
       if(!ok && i===item.order.indexOf(q.answer)) b.classList.add('correct');
       if(!ok && i!==pos && i!==item.order.indexOf(q.answer)) b.classList.add('dim');
     });
-    $('#scorePill').innerHTML='صح <b>'+st.correct+'</b>';
+    $('#scorePill').innerHTML='Correct: <b>'+st.correct+'</b>';
     var letters=['A','B','C','D','E','F'];
     var correctLetter=letters[item.order.indexOf(q.answer)];
     var correctText=q.options[q.answer];
     var head, cls, exp='';
-    if(ok){ head='<div class="head"><span class="ico">✓</span> صح عليك</div>'; cls='ok' }
+    if(ok){ head='<div class="head"><span class="ico">✓</span> Correct</div>'; cls='ok' }
     else if(pos<0){ head='<div class="head"><span class="ico">⏱</span> خلص الوقت</div>'; cls='bad' }
-    else { head='<div class="head"><span class="ico">✕</span> غلط</div>'; cls='bad' }
+    else { head='<div class="head"><span class="ico">✕</span> Wrong</div>'; cls='bad' }
     if(!ok){
       exp='<div class="exp"><b>الإجابة الصح: '+correctLetter+'</b> — '+fmt(correctText)+(q.explain?'<br>'+fmt(q.explain):'')+'</div>';
     }else if(q.explain){
