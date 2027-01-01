@@ -405,7 +405,7 @@ canvas#confetti{position:fixed;inset:0;z-index:5;pointer-events:none}
     $('#qTag').textContent=q.topic||'سؤال';
     $('#qText').innerHTML=fmt(q.q);
     var box=$('#opts'); box.innerHTML='';
-    var letters=['أ','ب','ج','د','هـ','و'];
+    var letters=['A','B','C','D','E','F'];
     item.order.forEach(function(optIndex,pos){
       var b=document.createElement('button');
       b.className='opt'; b.style.animationDelay=(pos*55)+'ms';
@@ -442,7 +442,7 @@ canvas#confetti{position:fixed;inset:0;z-index:5;pointer-events:none}
       if(!ok && i!==pos && i!==item.order.indexOf(q.answer)) b.classList.add('dim');
     });
     $('#scorePill').innerHTML='صح <b>'+st.correct+'</b>';
-    var letters=['أ','ب','ج','د','هـ','و'];
+    var letters=['A','B','C','D','E','F'];
     var correctLetter=letters[item.order.indexOf(q.answer)];
     var correctText=q.options[q.answer];
     var head, cls, exp='';
@@ -489,7 +489,7 @@ canvas#confetti{position:fixed;inset:0;z-index:5;pointer-events:none}
     var box=$('#reviewBox');
     if(wrong.length){
       box.innerHTML='<h3>راجع الأخطاء ('+wrong.length+')</h3>'+wrong.map(function(a){
-        var letters=['أ','ب','ج','د','هـ','و'];
+        var letters=['A','B','C','D','E','F'];
         var ci=a.q.options.indexOf(a.q.options[a.q.answer]);
         return '<div class="ritem"><div class="rq">'+fmt(a.q.q)+'</div>'+
           '<div class="ra ok"><span class="lbl">الصح:</span><span class="val">'+fmt(a.q.options[a.q.answer])+'</span></div>'+
